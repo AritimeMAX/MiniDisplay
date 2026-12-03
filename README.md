@@ -1,5 +1,7 @@
 # MiniDisplay
 
+English | [简体中文](README.zh-CN.md)
+
 A lightweight native macOS menu bar utility (~2.5 MB, Apple Silicon) for controlling display brightness, volume, resolution, HiDPI, refresh rate, and DDC/CI input sources.
 
 ## Features
@@ -10,7 +12,13 @@ A lightweight native macOS menu bar utility (~2.5 MB, Apple Silicon) for control
 - **Input Source Switching & Global HotKeys**: DDC/CI input source (`VCP 0x60`) switching with customizable visibility (hide unused ports) and Carbon global hotkeys (no Accessibility permission required).
 - **Zero Background Polling**: Pure SwiftUI + AppKit menu bar app (`LSUIElement`), right-click the menu bar icon to refresh or quit.
 
-## Build
+## Download
+
+Grab the latest pre-built `MiniDisplay-v0.1.0-arm64.zip` from [Releases](https://github.com/AritimeMAX/MiniDisplay/releases), unzip, and drag `MiniDisplay.app` into `/Applications`.
+
+> Note: Since the app is ad-hoc signed, if macOS blocks the first launch from a downloaded zip, run `xattr -cr /Applications/MiniDisplay.app`.
+
+## Build from Source
 
 Requires macOS 13+ and Swift 5.9+ (Xcode Command Line Tools).
 
