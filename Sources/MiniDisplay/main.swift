@@ -14,7 +14,15 @@ final class AppMenuManager: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     NSApp.setActivationPolicy(.accessory)
     InputSourceHotKeyManager.shared.attach(displayManager: displayManager)
 
+    // Default menu bar icon position near the far right (smaller value = closer to Control Center / Clock)
+    let autosaveKey = "MiniDisplay.StatusItem"
+    let posKey = "NSStatusItem Preferred Position \(autosaveKey)"
+    if UserDefaults.standard.object(forKey: posKey) == nil {
+      UserDefaults.standard.set(10.0, forKey: posKey)
+    }
+
     statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    statusItem.autosaveName = autosaveKey
     if let button = statusItem.button {
       button.image = NSImage(systemSymbolName: "display", accessibilityDescription: "MiniDisplay")
       button.action = #selector(handleStatusBarClick(_:))
@@ -77,11 +85,12 @@ final class AppMenuManager: NSObject, NSApplicationDelegate, NSPopoverDelegate {
       if displayManager.displays.isEmpty {
         displayManager.reloadDisplays()
       }
+      NSApp.activate(ignoringOtherApps: true)
       popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
       if let win = popover.contentViewController?.view.window {
         win.alphaValue = 1.0
+        win.makeKey()
       }
-      NSApp.activate(ignoringOtherApps: true)
       startOutsideClickMonitor()
     }
   }
